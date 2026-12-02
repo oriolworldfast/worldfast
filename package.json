@@ -5,8 +5,5 @@
   "scripts": {
     "dev": "npx serve public -l 3000",
     "add-analytics": "node tools/add-analytics.js"
-  },
-  "dependencies": {
-    "@vercel/analytics": "^2.0.1"
   }
 }

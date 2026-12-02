@@ -9,7 +9,8 @@ const fs = require('fs');
 const path = require('path');
 
 // The analytics script tag to inject
-const ANALYTICS_SCRIPT = `<script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>`;
+const ANALYTICS_SCRIPT = `<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>`;
 
 // Pattern to match the closing body tag
 const BODY_TAG_PATTERN = /<\/body>/i;
@@ -46,7 +47,7 @@ function processHTMLFile(filePath) {
     let content = fs.readFileSync(filePath, 'utf8');
     
     // Check if analytics is already added
-    if (content.includes('vercel-insights.com')) {
+    if (content.includes('/_vercel/insights/script.js')) {
       console.log(`⏭️  Skipping ${filePath} (already has analytics)`);
       return false;
     }
